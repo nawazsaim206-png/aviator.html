@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"pak rummy earning game
+<head>
+<meta charset="UTF-8">
+<title>Aviator Single Show</title>
+
+<style>
+body {
+  background: #020617;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+#multiplier {
+  font-size: 70px;
+  margin: 20px;
+  color: #22c55e;
+}
+
+#status {
+  font-size: 20px;
+  margin: 10px;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#startBtn {
+  background: #2563eb;
+  color: white;
+}
+
+#cashoutBtn {
+  background: #16a34a;
+  color: white;
+}
+
+#cashoutBtn:disabled {
+  background: gray;
+}
+</style>
+
+</head>
+<body>
+
+<h1>✈️ Aviator Single Show</h1>h
+
+<div id="multiplier">1.00x</div>
+<div id="status">Press Start</div>
+
+<button id="startBtn" onclick="startGame()">Start</button>
+<button id="cashoutBtn" onclick="cashOut()" disabled>Cash Out</button>
+
+<script>
+
+let interval;
+let value = 1.00;
+let crashPoint;
+let running = false;
+
+function getCrashPoint() {
+  return (Math.random() * 10 + 1).toFixed(2);
+}
+
+function startGame() {
+  if (running) return;
+
+  running = true;
+  value = 1.00;
+  crashPoint = getCrashPoint();
+
+  document.getElementById("cashoutBtn").disabled = false;
+  document.getElementById("status").innerText = "Running...";
+
+  interval = setInterval(() => {
+    value += 0.03;
+    document.getElementById("multiplier").innerText = value.toFixed(2) + "x";
+
+    if (value >= crashPoint) {
+      clearInterval(interval);
+      running = false;
+
+      document.getElementById("multiplier").innerText = "💥 CRASH at " + crashPoint + "x";
+      document.getElementById("status").innerText = "You Lost!";
+      document.getElementById("cashoutBtn").disabled = true;
+    }
+
+  }, 100);
+}
+
+function cashOut() {
+  if (!running) return;
+
+  clearInterval(interval);
+  running = false;
+
+  document.getElementById("status").innerText =
+    "✅ Cashed out at " + value.toFixed(2) + "x";
+
+  document.getElementById("cashoutBtn").disabled = true;
+}
+
+</script>
+
+</body>
+</html>
